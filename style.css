@@ -1,0 +1,155 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: #fff;
+}
+
+.main {
+    width: 1200px;
+    min-height: 100vh;
+    max-width: 100%;
+    margin: auto;
+    padding-bottom: 20px;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    height: 48px;
+    background-color: #333;
+}
+
+.nav-pc-list {
+    display: flex;
+    list-style: none;
+}
+
+.nav-pc-list__link {
+    text-decoration: none;
+    color: #fff;
+    margin-right: 48px;
+}
+
+h1 {
+    line-height: 2rem;
+}
+
+article {
+	padding: 0 16px;
+	line-height: 1.6rem;
+}
+
+article img {
+	width: 640px;
+	max-width: 100%;
+	display: block;
+	margin: 32px auto;
+}
+
+.nav-bar-btn {
+  width: 28px;
+	aspect-ratio: 1/1;
+	cursor: pointer;
+	color: #fff;
+	display: none;
+}
+
+.nav__overlay {
+	position: fixed;
+	inset: 0;
+	background-color: rgba(0, 0, 0, 0.5);
+	display: none;
+}
+
+.nav-mobile {
+	display: none;
+	visibility: hidden;
+	pointer-events: none;
+}
+
+@media (max-width: 1023px) {
+	.nav-bar-btn {
+		display: block;
+		margin-left: auto;
+		margin-right: 16px;
+	}
+
+	.nav-pc {
+		display: none;
+	}
+
+	.nav-mobile {
+		display: block;
+		position: fixed;
+		top: 0;
+		bottom: 0;
+		right: 0;
+		width: 50%;
+		max-width: 100%;
+		background-color: #fff;
+		transition: transform 0.3s ease-in-out;
+	}
+
+	.nav-mobile-list {
+		display: block;
+		margin-top: 24px;
+	}
+
+	.nav-mobile-list__link {
+		display: block;
+		text-decoration: none;
+		color: #333;
+		padding: 8px 0;
+	}
+
+	.nav-mobile-close {
+		width: 28px;
+		aspect-ratio: 1/1;
+		cursor: pointer;
+		color: #333;
+		position: absolute;
+		top: 1rem;
+		right: 1rem;
+	}
+
+	.nav__overlay {
+		position: fixed;
+		inset: 0;
+		background-color: rgba(0, 0, 0, 0.5);
+		display: none;
+		animation: fadeIn 0.3s ease-in-out;
+	}
+
+	.nav-mobile {
+		pointer-events: auto;
+		visibility: visible;
+		transform: translateX(100%);
+	}
+
+	.nav-input:checked ~ .nav__overlay {
+		display: block;
+	}
+
+	.nav-input:checked ~ .nav-mobile {
+		transform: translateX(0);
+	}
+
+	@media (max-width: 523px) {
+		.nav-mobile {
+			width: 100%;
+		}
+	}
+}
+
+@keyframes fadeIn {
+	from {
+		opacity: 0;
+	}
+
+	to {
+		opacity: 1;
+	}
+}
